@@ -1,5 +1,5 @@
 import { useMemo, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, Points, PointMaterial, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -20,7 +20,6 @@ function ParticleField() {
   }, []);
 
   const ref = useRef<THREE.Points>(null);
-  const { viewport } = useThree();
 
   useFrame((state, delta) => {
     if (!ref.current) return;

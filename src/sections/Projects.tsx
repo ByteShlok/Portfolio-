@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight, Github, Check, TrendingUp, Layers, Target } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { projects, type Project } from '../data/portfolio';

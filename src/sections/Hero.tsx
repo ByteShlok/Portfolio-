@@ -200,13 +200,6 @@ export default function Hero() {
 }
 
 function CodeWindow() {
-  const lines = [
-    { t: 'const', c: 'text-purple-accent' },
-    { t: 'developer', c: 'text-accent' },
-    { t: '=', c: 'text-text-secondary' },
-    { t: '{', c: 'text-text-secondary' },
-  ];
-
   return (
     <motion.div
       animate={{ y: [0, -12, 0] }}

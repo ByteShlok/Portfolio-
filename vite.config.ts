@@ -11,11 +11,21 @@ export default defineConfig({
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
-          'motion-vendor': ['framer-motion'],
-          'icons-vendor': ['react-icons/si', 'react-icons/fa', 'react-icons/tb', 'react-icons/di', 'lucide-react'],
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
+              return 'react-vendor';
+            }
+            if (id.includes('three') || id.includes('@react-three') || id.includes('three-stdlib')) {
+              return 'three-vendor';
+            }
+            if (id.includes('framer-motion')) {
+              return 'motion-vendor';
+            }
+            if (id.includes('react-icons') || id.includes('lucide-react')) {
+              return 'icons-vendor';
+            }
+          }
         },
       },
     },
