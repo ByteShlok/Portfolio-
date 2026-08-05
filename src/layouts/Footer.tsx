@@ -13,10 +13,10 @@ export default function Footer() {
   }, []);
 
   const socials = [
-    { icon: Github, href: 'https://github.com', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
-    { icon: Mail, href: 'mailto:hello@alexrivera.dev', label: 'Email' },
+    { icon: Github, href: 'https://github.com/ByteShlok', label: 'GitHub' },
+    { icon: Linkedin, href: 'www.linkedin.com/in/shlok-thete-2a6a51310', label: 'LinkedIn' },
+    // { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
+    { icon: Mail, href: 'mailto:shlokthete03@gmail.com', label: 'Email' },
   ];
 
   return (
@@ -30,7 +30,7 @@ export default function Footer() {
               className="font-display text-2xl font-bold mb-2"
               data-cursor="top"
             >
-              Alex<span className="text-primary">.</span>Rivera
+              Shlok<span className="text-primary"></span>Thete
             </button>
             <p className="text-text-secondary text-sm">
               Building digital experiences that scale.

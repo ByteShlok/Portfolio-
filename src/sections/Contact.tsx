@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Check, Loader2, Mail, User, MessageSquare } from 'lucide-react';
-import { Github, Linkedin, Twitter } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
-import { supabase } from '../lib/supabase';
+import { sendContactEmail } from '../lib/brevo';
 import { fadeUp, staggerContainer, viewportOnce } from '../animations/variants';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
@@ -22,29 +22,28 @@ export default function Contact() {
     setStatus('loading');
     setError('');
 
-    const { error: insertError } = await supabase.from('contact_messages').insert({
-      name: form.name.trim(),
-      email: form.email.trim(),
-      subject: form.subject.trim(),
-      message: form.message.trim(),
-    });
+    try {
+      await sendContactEmail({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        subject: form.subject.trim(),
+        message: form.message.trim(),
+      });
 
-    if (insertError) {
+      setStatus('success');
+      setForm({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => setStatus('idle'), 5000);
+    } catch (err) {
+      console.error('Contact form error:', err);
       setStatus('error');
       setError('Something went wrong sending your message. Please try again.');
-      return;
     }
-
-    setStatus('success');
-    setForm({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setStatus('idle'), 5000);
   };
 
   const socials = [
-    { icon: Github, href: 'https://github.com', label: 'GitHub' },
-    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
-    { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
-    { icon: Mail, href: 'mailto:hello@alexrivera.dev', label: 'Email' },
+    { icon: Github, href: 'https://github.com/ByteShlok', label: 'GitHub' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/shlok-thete/', label: 'LinkedIn' },
+    { icon: Mail, href: 'https://mail.google.com/mail/?view=cm&to=shlokthete03@gmail.com', label: 'Email' },
   ];
 
   return (
@@ -108,7 +107,7 @@ export default function Contact() {
 
             <motion.div variants={fadeUp} className="glass-card p-7">
               <h3 className="text-lg font-semibold mb-2">Location</h3>
-              <p className="text-text-secondary text-sm">Bangalore, India</p>
+              <p className="text-text-secondary text-sm">Mumbai, India</p>
               <p className="text-text-secondary text-sm">Working worldwide · Remote</p>
             </motion.div>
           </motion.div>
@@ -171,20 +170,6 @@ export default function Contact() {
                   >
                     {error}
                   </motion.p>
-                )}
-              </AnimatePresence>
-
-              <AnimatePresence>
-                {status === 'success' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="flex items-center gap-2 text-sm text-success"
-                  >
-                    <Check size={16} />
-                    Message sent! I'll get back to you soon.
-                  </motion.div>
                 )}
               </AnimatePresence>
             </form>
@@ -271,21 +256,35 @@ function FloatingTextarea({
 }
 
 function SubmitButton({ status }: { status: Status }) {
+  const isSuccess = status === 'success';
+  const isLoading = status === 'loading';
+
   return (
     <motion.button
       type="submit"
-      disabled={status === 'loading'}
-      whileHover={{ scale: 1.01 }}
-      whileTap={{ scale: 0.98 }}
-      data-cursor="send"
-      className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-primary to-purple-accent text-white font-medium py-4 shadow-glow disabled:opacity-70"
+      disabled={isLoading || isSuccess}
+      whileHover={!isSuccess ? { scale: 1.01 } : {}}
+      whileTap={!isSuccess ? { scale: 0.98 } : {}}
+      data-cursor={isSuccess ? 'default' : 'send'}
+      className={`group relative w-full overflow-hidden rounded-xl font-medium py-4 shadow-glow transition-all duration-300 ${
+        isSuccess 
+          ? 'bg-success/20 text-success border border-success/30' 
+          : 'bg-gradient-to-r from-primary to-purple-accent text-white disabled:opacity-70'
+      }`}
     >
-      <span className="absolute inset-0 bg-gradient-to-r from-purple-accent to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      {!isSuccess && (
+        <span className="absolute inset-0 bg-gradient-to-r from-purple-accent to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      )}
       <span className="relative z-10 flex items-center justify-center gap-2">
-        {status === 'loading' ? (
+        {isLoading ? (
           <>
             <Loader2 size={18} className="animate-spin" />
             Sending...
+          </>
+        ) : isSuccess ? (
+          <>
+            <Check size={18} />
+            Sent Successfully!
           </>
         ) : (
           <>

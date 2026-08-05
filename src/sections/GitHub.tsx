@@ -166,12 +166,12 @@ export default function GitHubSection() {
               data-cursor="open"
               className="group glass-card p-4 hover:bg-white/[0.05] transition-colors"
             >
-              <div className="flex items-center gap-2 mb-3">
+              {/* <div className="flex items-center gap-2 mb-3">
                 <Github size={14} className="text-text-secondary" />
                 <span className="text-[10px] font-mono text-text-secondary truncate">
                   {githubStats.username}/
                 </span>
-              </div>
+              </div> */}
               <h4 className="text-sm font-medium text-white truncate mb-3 group-hover:text-primary transition-colors">
                 {repo.name}
               </h4>

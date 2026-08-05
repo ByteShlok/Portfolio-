@@ -15,7 +15,7 @@ const Skills = lazy(() => import('./sections/Skills'));
 const Projects = lazy(() => import('./sections/Projects'));
 const Services = lazy(() => import('./sections/Services'));
 const Experience = lazy(() => import('./sections/Experience'));
-const GitHub = lazy(() => import('./sections/GitHub'));
+// const GitHub = lazy(() => import('./sections/GitHub'));
 const Contact = lazy(() => import('./sections/Contact'));
 
 function SectionFallback() {
@@ -57,7 +57,7 @@ function Portfolio() {
             <Projects />
             <Services />
             <Experience />
-            <GitHub />
+            {/* <GitHub /> */}
             <Contact />
           </Suspense>
         </main>

@@ -168,10 +168,7 @@ function ProjectVisual({ project, hovered }: { project: Project; hovered: boolea
         animate={{ opacity: hovered ? 1 : 0 }}
         className="absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center"
       >
-        <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-strong text-sm font-medium">
-          View case study
-          <ArrowUpRight size={16} />
-        </span>
+
       </motion.div>
 
       {/* category badge */}
@@ -257,16 +254,16 @@ function ProjectContent({ project, index }: { project: Project; index: number })
       </div>
 
       <div className="flex items-center gap-3 pt-2">
-        <a
+        {/* <a
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="live"
           className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-purple-accent text-white text-sm font-medium shadow-glow"
         >
-          Live Demo
+          
           <ArrowUpRight size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-        </a>
+        </a> */}
         <a
           href={project.githubUrl}
           target="_blank"

@@ -57,10 +57,10 @@ export default function Navbar() {
             aria-label="Go to top"
           >
             <span className="relative grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-purple-accent text-white font-display font-bold text-sm shadow-glow transition-transform group-hover:scale-110">
-              A
+              S
             </span>
             <span className="font-display font-semibold text-lg tracking-tight hidden sm:block">
-              Alex<span className="text-primary">.</span>
+              Shlok<span className="text-primary">.</span>
             </span>
           </button>
 
